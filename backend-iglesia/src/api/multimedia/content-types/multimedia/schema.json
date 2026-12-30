@@ -76,6 +76,10 @@
           "localized": true
         }
       }
+    },
+    "destacadoHome": {
+      "type": "boolean",
+      "default": false
     }
   }
 }
