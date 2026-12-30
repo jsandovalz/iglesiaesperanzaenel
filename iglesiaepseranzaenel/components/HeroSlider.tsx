@@ -59,8 +59,25 @@ export default function HeroSlider({
             priority={index === 0}
           />
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 animate-fade-up">
+          <div className="
+            absolute inset-0
+            flex flex-col
+            items-start justify-center
+            text-left text-white
+            px-8 md:px-16 lg:px-24
+            bg-gradient-to-r
+            from-black/75
+            via-black/35
+            to-transparent
+          ">
+            <h1 className="
+              text-4xl md:text-5xl lg:text-6xl
+              font-bold
+              max-w-3xl
+              leading-tight
+              mb-6
+              animate-fade-up
+            ">
               {slide.caption}
             </h1>
             {slide.buttonText && slide.buttonLink && (

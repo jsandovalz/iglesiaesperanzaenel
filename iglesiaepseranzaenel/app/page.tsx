@@ -1,31 +1,37 @@
-import HeroLive from "@/components/HeroLive";
 import HeroSlider from "@/components/HeroSlider";
-import { Separator } from "@/components/ui/separator";
-import { getData } from "@/lib/api";
-import { getSlidesByPage } from '../utils/slides';
+import HomeLiveSection from "@/components/HomeLiveSection";
 import ActividadesSemana from "@/components/ActividadesSemana";
 
+import { getData } from "@/lib/api";
+import { getSlidesByPage } from "@/utils/slides";
 
 export const dynamic = "force-dynamic";
+
 export default async function Home() {
-  
-  const data = await getData('inicios?populate[Imagenes][populate]=src');
-  // 2. Filtras y transformas con tu helper (sync)
+
+  const data = await getData(
+    "inicios?populate[Imagenes][populate]=src"
+  );
+
   const slides = getSlidesByPage(data, "Inicio");
-  console.log("DATA slides=",slides);
+
   return (
-  <>
-      
-    {/* Hero dinámico */}
-    <HeroSlider slides={slides ?? []} autoPlay interval={5000}/>
+    <main>
 
-  
-    <Separator className="my-12" />
-    <ActividadesSemana />
-    <Separator className="my-12" />
+      {/* 1. Bienvenida */}
+      <HeroSlider
+        slides={slides ?? []}
+        autoPlay
+        interval={6000}
+        fitMode="cover"
+      />
 
-    {/* Bloque de transmisiones en vivo */}
-    <HeroLive/>
-    </>
+      {/* 2. Transmisión */}
+      <HomeLiveSection />
+
+      {/* 3. Actividades */}
+      <ActividadesSemana />
+
+    </main>
   );
 }
