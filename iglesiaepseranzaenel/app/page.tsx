@@ -1,14 +1,16 @@
 import HeroSlider from "@/components/HeroSlider";
-import HomeLiveSection from "@/components/HomeLiveSection";
 import ActividadesSemana from "@/components/ActividadesSemana";
 
 import { getData } from "@/lib/api";
 import { getSlidesByPage } from "@/utils/slides";
+import HomeSermonSection from "@/components/HomeSermonSection";
+import { getHomePredica } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
 
+  const predica = await getHomePredica();
   const data = await getData(
     "inicios?populate[Imagenes][populate]=src"
   );
@@ -27,7 +29,7 @@ export default async function Home() {
       />
 
       {/* 2. Transmisión */}
-      <HomeLiveSection />
+      <HomeSermonSection predica={predica} />
 
       {/* 3. Actividades */}
       <ActividadesSemana />
