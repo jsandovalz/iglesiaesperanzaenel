@@ -87,3 +87,55 @@ export async function getActividades() {
     return null;
   }
 }
+
+export interface HomePredica {
+  documentId: string;
+  Titulo: string;
+  Descripcion?: unknown;
+  Tipo?: string;
+  Url?: string;
+  Fecha?: string;
+  destacadoHome?: boolean;
+}
+
+export async function getHomePredica(): Promise<HomePredica | null> {
+  const baseUrl = getURL();
+
+  if (!baseUrl) {
+    console.error("STRAPI_URL no está configurada");
+    return null;
+  }
+
+  const endpoint = `${baseUrl.replace(/\/$/, "")}/api/multimedias`;
+
+  async function consultar(destacado: boolean) {
+    const params = new URLSearchParams();
+
+    if (destacado) {
+      params.set("filters[destacadoHome][$eq]", "true");
+    }
+
+    params.set("sort[0]", "Fecha:desc");
+    params.set("pagination[pageSize]", "1");
+    params.set("status", "published");
+
+    const response = await fetch(`${endpoint}?${params}`, {
+      next: { revalidate: 300 },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Strapi respondió ${response.status}`);
+    }
+
+    const json = await response.json();
+
+    return (json.data?.[0] ?? null) as HomePredica | null;
+  }
+
+  try {
+    return (await consultar(true)) ?? (await consultar(false));
+  } catch (error) {
+    console.error("Error obteniendo prédica del Home:", error);
+    return null;
+  }
+}
